@@ -198,7 +198,7 @@ if [[ "$DEBUG_ID" != "com.dragonapp.spectacle-2.debug" ]]; then
   echo "error: refusing to stop or replace a non-Debug bundle id: $DEBUG_ID" >&2
   exit 1
 fi
-echo "==> Quitting any running $APP_NAME…"
+echo "==> Quitting any running ${APP_NAME}…"
 if pgrep -x "$EXEC_NAME" >/dev/null; then
   pkill -x "$EXEC_NAME" || true
   for _ in 1 2 3 4 5 6 7 8 9 10; do
