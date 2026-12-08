@@ -1696,8 +1696,8 @@ Expected: all core tests pass; Build complete!
 
 Run: `./scripts/run.sh`
 Grant Accessibility to "Spectacle 2 Debug" when prompted (System Settings → Privacy & Security →
-Accessibility). The ad-hoc signature re-prompts per rebuild unless a stable "Spectacle 2 Debug"
-signing identity exists.
+Accessibility). The build is signed with the shared stable "ClipMenu Dev"
+identity, so the grant survives rebuilds.
 
 - [ ] **Step 3: Verify each behavior manually**
 
