@@ -25,10 +25,13 @@ BIN_NAME="Spectacle2"                 # SwiftPM product name (what `swift build`
 # called "Spectacle2", which meant this script's pkill also killed the user's release app.
 EXEC_NAME="Spectacle 2 Debug"
 DEBUG_ID="com.dragonapp.spectacle-2.debug"
-# A stable self-signed identity of this exact name (Keychain Access → Certificate Assistant →
-# Create a Certificate → type "Code Signing") makes the Accessibility grant persist across
-# rebuilds. Without it we fall back to ad-hoc, which re-prompts each build.
-SIGN_IDENTITY="Spectacle 2 Debug"
+# TCC binds a grant to the bundle id plus the designated requirement. Ad-hoc, that requirement is
+# the cdhash, so every rebuild is a new app and Accessibility must be granted again. Signed with a
+# stable self-signed certificate it is "this identifier + this certificate", which survives
+# rebuilds and reinstalls. "ClipMenu Dev" is the one shared Debug signing identity of the Dragon
+# apps (clipmenu-2 and ice-2 sign with it too); the bundle id keeps each app's grant separate.
+# This script never falls back to ad-hoc.
+SIGN_IDENTITY="ClipMenu Dev"
 # Where the bundle inputs are READ from. DragonKit CONFORMANCE §R16 puts Info.plist and
 # AppIcon.icns in App/ at the repo root — capital A, in every Dragon app whatever builds it —
 # while Package.swift stays here. One variable rather than the path repeated at each read: the
@@ -80,6 +83,15 @@ fi
 if [[ -L "$HOME/Applications" ]]; then
   echo "error: refusing to install through a symlinked Applications folder." >&2
   exit 2
+fi
+
+# Checked before the build so a missing identity fails fast. No -v: a self-signed certificate is
+# not trusted for code signing by default, codesign still signs with it, and -v would hide it.
+if ! security find-identity -p codesigning 2>/dev/null | grep -qF "\"$SIGN_IDENTITY\""; then
+  echo "error: code-signing identity '$SIGN_IDENTITY' not found in the keychain." >&2
+  echo "       Import the shared '$SIGN_IDENTITY' certificate and its key. This script never signs" >&2
+  echo "       ad-hoc, because an ad-hoc build loses its Accessibility grant on every rebuild." >&2
+  exit 1
 fi
 
 swift build -c debug
@@ -174,18 +186,10 @@ fi
 cp -R "$SPARKLE_FW" "$APP/Contents/Frameworks/"
 install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP/Contents/MacOS/$EXEC_NAME" 2>/dev/null || true
 
-# Prefer the stable self-signed identity so Accessibility grants survive rebuilds; otherwise
-# ad-hoc sign and tell the user how to make grants persist.
-if identities=$(security find-identity -v -p codesigning 2>/dev/null) \
-  && [[ "$identities" =~ "\"$SIGN_IDENTITY\"" ]]; then
-  codesign --force --deep --sign "$SIGN_IDENTITY" "$APP" >/dev/null 2>&1 \
-    && echo "Signed with stable identity '$SIGN_IDENTITY' (grants persist across rebuilds)."
-else
-  codesign --force --deep --sign - "$APP" >/dev/null 2>&1 || true
-  echo "note: ad-hoc signed — macOS re-prompts for Accessibility after each rebuild."
-  echo "      To persist grants, create a self-signed Code Signing certificate named"
-  echo "      '$SIGN_IDENTITY' in Keychain Access (Certificate Assistant → Create a Certificate)."
-fi
+# Always the stable identity, so the designated requirement (and with it every TCC grant) is the
+# same for every build. Deep: the bundle carries Sparkle.framework. A failure stops the script.
+codesign --force --deep --sign "$SIGN_IDENTITY" "$APP"
+echo "Signed with '$SIGN_IDENTITY' (grants persist across rebuilds)."
 
 # Every running copy, wherever it was started from (an older install, a build folder), found by its
 # exact process name "Spectacle 2 Debug", so the installed release (process "Spectacle2") is never
@@ -250,6 +254,7 @@ if codesign --verify --deep --strict "$APP" 2>/dev/null; then
 else
   echo "  signature:   FAILED"
 fi
+echo "  requirement: $(codesign -d -r - "$APP" 2>&1 | sed -n 's/^designated => //p')"
 echo "  path:        $APP"
 echo
 echo "Accessibility must be granted to \"$APP_NAME\" separately from the installed release copy."
