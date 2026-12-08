@@ -175,13 +175,15 @@ cd spectacle-2
 swift build
 ```
 
-To run it locally, use the helper script:
+To run it locally, use the helper script from the repository root. It takes the build number and commit date as arguments, so the script itself never runs git:
 
 ```sh
-./scripts/run.sh
+bash scripts/run.sh "$(git rev-list --count HEAD)" "$(git log -1 --format=%cI)"
 ```
 
-It builds a debug binary, assembles a `.app` around it, re-identifies it as **Spectacle 2 Debug** (`com.dragonapp.spectacle-2.debug`) so its Accessibility grant and settings never collide with an installed release copy, signs it, installs it as `/Applications/Spectacle 2 Debug.app` (replacing the previous Debug copy), and launches it from there.
+or read both with git first (`git rev-list --count HEAD`, `git log -1 --format=%cI`) and pass the printed values, for example `bash scripts/run.sh 834 2026-11-08T13:51:14Z`. With no arguments it prints its usage and exits.
+
+It builds a debug binary, assembles a `.app` around it, re-identifies it as **Spectacle 2 Debug** (`com.dragonapp.spectacle-2.debug`) so its Accessibility grant and settings never collide with an installed release copy, signs it, installs it as `~/Applications/Spectacle 2 Debug.app` (replacing the previous Debug copy; it never installs into `/Applications`), and launches it from there.
 
 ## Tests
 
