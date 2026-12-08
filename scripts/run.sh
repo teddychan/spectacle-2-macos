@@ -231,7 +231,7 @@ ditto "$APP" "$INSTALLED"
 APP="$INSTALLED"
 # -n forces a new instance of the bundle at exactly this path, rather than letting LaunchServices
 # resolve the .debug id to some other copy it has seen.
-open -n "$APP"
+open -n "$INSTALLED"
 
 # Never report success without showing the identity actually shipped in the bundle.
 PLIST="$APP/Contents/Info.plist"
