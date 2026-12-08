@@ -164,11 +164,15 @@ cp "$INPUTS/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
 # Embed Sparkle.framework (linked by DragonKitUpdates) so the relocated .app finds it at
 # runtime — SwiftPM otherwise leaves it in the artifacts dir, which the moved app can't reach.
+# Without it the app dies at launch, so a missing framework stops here, before the installed
+# copy is replaced.
 SPARKLE_FW=$(find "$PWD/.build" -type d -name 'Sparkle.framework' -path '*macos*' -print -quit 2>/dev/null || true)
-if [[ -n "$SPARKLE_FW" ]]; then
-  cp -R "$SPARKLE_FW" "$APP/Contents/Frameworks/"
-  install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP/Contents/MacOS/$EXEC_NAME" 2>/dev/null || true
+if [[ -z "$SPARKLE_FW" ]]; then
+  echo "error: Sparkle.framework not found under .build; the app cannot launch without it." >&2
+  exit 1
 fi
+cp -R "$SPARKLE_FW" "$APP/Contents/Frameworks/"
+install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP/Contents/MacOS/$EXEC_NAME" 2>/dev/null || true
 
 # Prefer the stable self-signed identity so Accessibility grants survive rebuilds; otherwise
 # ad-hoc sign and tell the user how to make grants persist.
@@ -213,6 +217,14 @@ mkdir -p "$HOME/Applications"
 if [[ "$HOME/Applications" -ef /Applications ]]; then
   echo "error: HOME/Applications resolves to the system Applications folder; refusing to install there." >&2
   exit 2
+fi
+# Only ever replace a previous Debug copy: whatever sits at this path must carry the Debug id.
+if [[ -e "$INSTALLED" ]]; then
+  installed_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$INSTALLED/Contents/Info.plist" 2>/dev/null || true)
+  if [[ "$installed_id" != "$DEBUG_ID" ]]; then
+    echo "error: $INSTALLED has bundle id '$installed_id', not '$DEBUG_ID'; refusing to replace it." >&2
+    exit 1
+  fi
 fi
 rm -rf "$INSTALLED"
 ditto "$APP" "$INSTALLED"
