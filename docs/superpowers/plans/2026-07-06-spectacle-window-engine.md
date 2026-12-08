@@ -1697,7 +1697,8 @@ Expected: all core tests pass; Build complete!
 Run: `./scripts/run.sh`
 Grant Accessibility to "Spectacle 2 Debug" when prompted (System Settings → Privacy & Security →
 Accessibility). The build is signed with the shared stable "ClipMenu Dev"
-identity, so the grant survives rebuilds.
+identity, so the grant survives rebuilds. A grant given to a build signed ad-hoc or with the
+old "Spectacle 2 Debug" certificate does not carry over: grant it once more after the switch.
 
 - [ ] **Step 3: Verify each behavior manually**
 

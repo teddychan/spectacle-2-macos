@@ -87,7 +87,10 @@ fi
 
 # Checked before the build so a missing identity fails fast. No -v: a self-signed certificate is
 # not trusted for code signing by default, codesign still signs with it, and -v would hide it.
-if ! security find-identity -p codesigning 2>/dev/null | grep -qF "\"$SIGN_IDENTITY\""; then
+# Captured first, not piped into grep -q: grep would exit on the first match, and under pipefail
+# the SIGPIPE that gives security would read as "identity missing".
+identities=$(security find-identity -p codesigning 2>/dev/null || true)
+if [[ "$identities" != *"\"$SIGN_IDENTITY\""* ]]; then
   echo "error: code-signing identity '$SIGN_IDENTITY' not found in the keychain." >&2
   echo "       Import the shared '$SIGN_IDENTITY' certificate and its key. This script never signs" >&2
   echo "       ad-hoc, because an ad-hoc build loses its Accessibility grant on every rebuild." >&2
