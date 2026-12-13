@@ -3,6 +3,17 @@
 All notable changes to Spectacle 2 are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [2.9.2] - 2026-12-13
+
+A maintenance release. The app is the same as 2.9.1; only the script that builds a local Debug
+copy changed.
+
+### Internal
+- `scripts/run.sh` installs Spectacle 2 Debug into the Applications folder in your home folder
+  and never replaces a copy that isn't a Debug build. It signs every build with one fixed
+  self-signed identity, so macOS keeps the Debug copy's Accessibility permission across
+  rebuilds, and it stops when that identity is missing instead of signing ad hoc.
+
 ## [2.9.1] - 2026-11-08
 
 Settings backups now keep each app's history separate in a shared folder. Two backups saved
