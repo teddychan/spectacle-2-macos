@@ -5,8 +5,8 @@ All notable changes to Spectacle 2 are documented here. This project adheres to
 
 ## [2.9.2] - 2026-12-13
 
-A maintenance release. The app is the same as 2.9.1; only the script that builds a local Debug
-copy changed.
+A maintenance release. Spectacle 2 works the same as 2.9.1, and What's New describes this
+release. The other changes are for people who build the app themselves.
 
 ### Internal
 - `scripts/run.sh` installs Spectacle 2 Debug into the Applications folder in your home folder

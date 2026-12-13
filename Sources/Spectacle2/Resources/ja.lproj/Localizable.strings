@@ -6,8 +6,8 @@
 "app.general.showInMenuBar" = "メニューバーに表示";
 "app.general.showInMenuBarHint" = "メニューバーのアイコンを非表示にします。起動時に非表示の場合は、再度オンにできるよう設定が自動的に開きます。";
 "app.general.languageSection" = "言語";
-"app.whatsNew.summary" = "設定のバックアップをより安全に。";
-"app.whatsNew.changed1" = "共有フォルダ内のバックアップが、ほかのアプリの履歴に影響しなくなりました。同じ秒に2回保存しても両方が残り、削除に失敗した場合はエラーが表示されます。";
+"app.whatsNew.summary" = "メンテナンスリリースです。ウインドウ操作はこれまでどおり動作します。";
+"app.whatsNew.changed1" = "2.9.1 から使い方に変わりはありません。このバージョンでは、Spectacle 2 のビルドとテストに使うツールを更新しました。";
 "app.uninstall.item.app" = "アプリとログイン項目";
 "app.uninstall.item.settings" = "すべての設定";
 "app.uninstall.item.state" = "保存されたアプリケーションの状態";
