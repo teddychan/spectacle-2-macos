@@ -10,9 +10,9 @@ enum WhatsNewConfig {
             // shipped release without a second edit. Pass one only to pin notes to an older release.
             date: "2026-12-13",
             summary: L("app.whatsNew.summary"),
-            // 2.9.2: maintenance only. Only the Debug build script changed; the app is the same as 2.9.1.
+            // 2.9.3: DragonKit 4.6.0 and its Launch at login fix.
             sections: [
-                ChangeSection(kind: .changed, entries: [
+                ChangeSection(kind: .fixed, entries: [
                     L("app.whatsNew.changed1"),
                 ]),
             ]

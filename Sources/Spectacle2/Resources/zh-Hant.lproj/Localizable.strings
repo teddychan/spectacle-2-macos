@@ -6,8 +6,8 @@
 "app.general.showInMenuBar" = "在選單列中顯示";
 "app.general.showInMenuBarHint" = "隱藏選單列圖像。若啟動時已隱藏，將自動打開設定以便重新開啟。";
 "app.general.languageSection" = "語言";
-"app.whatsNew.summary" = "維護版本。視窗管理功能與之前相同。";
-"app.whatsNew.changed1" = "自 2.9.1 以來，你使用的功能沒有變化。此版本更新了用於建置和測試 Spectacle 2 的工具。";
+"app.whatsNew.summary" = "基於 DragonKit 4.6.0 的維護版本。";
+"app.whatsNew.changed1" = "現在關閉「登入時啟動」時，也會取消仍在「系統設定」中等待批准的要求，之後再批准也不會在登入時啟動 Spectacle 2。";
 "app.uninstall.item.app" = "App 及其登入項目";
 "app.uninstall.item.settings" = "所有設定";
 "app.uninstall.item.state" = "已儲存的應用程式狀態";

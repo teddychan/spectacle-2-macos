@@ -6,8 +6,8 @@
 "app.general.showInMenuBar" = "Afficher dans la barre des menus";
 "app.general.showInMenuBarHint" = "Masque l'icône de la barre des menus. Si elle est masquée au lancement, les Réglages s'ouvrent automatiquement pour la réactiver.";
 "app.general.languageSection" = "Langue";
-"app.whatsNew.summary" = "Une version de maintenance. La gestion des fenêtres fonctionne comme avant.";
-"app.whatsNew.changed1" = "Rien de ce que vous utilisez n'a changé depuis la 2.9.1. Cette version met à jour les outils qui servent à compiler et à tester Spectacle 2.";
+"app.whatsNew.summary" = "Une version de maintenance basée sur DragonKit 4.6.0.";
+"app.whatsNew.changed1" = "Désactiver « Ouvrir à la connexion » annule désormais aussi une demande encore en attente d'approbation dans Réglages Système. L'approuver plus tard n'ouvre donc plus Spectacle 2 à la connexion.";
 "app.uninstall.item.app" = "L'app et son élément d'ouverture";
 "app.uninstall.item.settings" = "Tous les réglages";
 "app.uninstall.item.state" = "État enregistré de l'application";
