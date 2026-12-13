@@ -3,6 +3,12 @@
 All notable changes to Spectacle 2 are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+Updated to DragonKit 4.6.0. Turning off "Launch at login" now also cancels a request still
+waiting for approval in System Settings, so approving it later no longer starts Spectacle 2 at
+login.
+
 ## [2.9.2] - 2026-12-13
 
 A maintenance release. Spectacle 2 works the same as 2.9.1, and What's New describes this
