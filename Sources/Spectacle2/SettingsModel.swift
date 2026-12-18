@@ -58,14 +58,20 @@ final class SettingsModel {
     var onShowInMenuBarChange: ((Bool) -> Void)?
     var onDragSnapEnabledChange: ((Bool) -> Void)?
 
-    init() {
-        let store = Self.makeStore(suiteName: Self.suiteName)
+    /// Registers or unregisters the login item. Tests pass a stub, so a test run never
+    /// registers the test runner as a login item.
+    private let setLoginItem: @Sendable (Bool) -> Void
+
+    init(suiteName: String = SettingsModel.suiteName,
+         setLoginItem: @escaping @Sendable (Bool) -> Void = { LoginItem.setEnabled($0) }) {
+        let store = Self.makeStore(suiteName: suiteName)
         self.store = store
         self.settings = store.load()
+        self.setLoginItem = setLoginItem
         // Reconcile the OS login-item state off the launch critical path (SMAppService is a
         // synchronous ServiceManagement call). The persisted preference is unchanged.
         let enabled = settings.launchAtLogin
-        DispatchQueue.main.async { LoginItem.setEnabled(enabled) }
+        DispatchQueue.main.async { setLoginItem(enabled) }
     }
 
     /// The settings store, after taking the shortcut map out of its key so `load()` can't mistake
@@ -79,7 +85,7 @@ final class SettingsModel {
         get { settings.launchAtLogin }
         set {
             settings.launchAtLogin = newValue
-            LoginItem.setEnabled(newValue)
+            setLoginItem(newValue)
         }
     }
 

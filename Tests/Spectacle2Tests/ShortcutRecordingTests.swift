@@ -1,6 +1,7 @@
 import Testing
 import AppKit
 import Carbon.HIToolbox
+import DragonKit
 import SpectacleCore
 @testable import Spectacle2
 
@@ -110,4 +111,97 @@ private func makeWindowWithRecorder() -> (NSWindow, ShortcutRecorderField.Record
     // that it registers and its conflict set is real.
     #expect(reported == Shortcut(keyCode: UInt16(kVK_ANSI_K), modifiers: [.control, .option]))
     #expect(changesWhenReported == [true, false])
+}
+
+// The recorder's own key handling: Esc cancels, Delete clears, a key without a modifier is
+// refused and recording goes on. Keys are delivered straight to `keyDown`, as the window would.
+
+@MainActor
+private func key(_ keyCode: Int, _ modifiers: NSEvent.ModifierFlags = [], in window: NSWindow) throws -> NSEvent {
+    try #require(NSEvent.keyEvent(
+        with: .keyDown, location: .zero, modifierFlags: modifiers, timestamp: 0,
+        windowNumber: window.windowNumber, context: nil, characters: "", charactersIgnoringModifiers: "",
+        isARepeat: false, keyCode: UInt16(keyCode)))
+}
+
+private let centerDefault = Shortcut(keyCode: UInt16(kVK_ANSI_C), modifiers: [.option, .command])
+
+@MainActor
+@Test func recorderShowsItsShortcutAndRecordingWhileItRecords() {
+    let (window, recorder) = makeWindowWithRecorder()
+    defer { window.close() }
+    recorder.shortcut = centerDefault
+    #expect(recorder.title == centerDefault.displayString)
+
+    recorder.performClick(nil)
+    #expect(recorder.title == L("app.shortcuts.recorder.recording"))
+
+    recorder.performClick(nil)                 // a second click stops recording
+    #expect(recorder.title == centerDefault.displayString)
+
+    recorder.shortcut = nil
+    #expect(recorder.title == L("app.shortcuts.recorder.record"))
+}
+
+@MainActor
+@Test func escapeCancelsRecordingAndKeepsTheShortcut() throws {
+    let changes = RecordingChanges()
+    defer { changes.stop() }
+    let (window, recorder) = makeWindowWithRecorder()
+    defer { window.close() }
+    recorder.shortcut = centerDefault
+    var captured = 0
+    recorder.onCapture = { _ in captured += 1 }
+
+    recorder.performClick(nil)
+    recorder.keyDown(with: try key(kVK_Escape, in: window))
+
+    #expect(changes.values == [true, false])
+    #expect(captured == 0)
+    #expect(recorder.shortcut == centerDefault)
+}
+
+@MainActor
+@Test func deleteClearsTheShortcutAndEndsRecording() throws {
+    let changes = RecordingChanges()
+    defer { changes.stop() }
+    let (window, recorder) = makeWindowWithRecorder()
+    defer { window.close() }
+    recorder.shortcut = centerDefault
+    var reported: [Shortcut?] = []
+    recorder.onCapture = { reported.append($0) }
+
+    recorder.performClick(nil)
+    recorder.keyDown(with: try key(kVK_Delete, in: window))
+
+    #expect(changes.values == [true, false])
+    #expect(reported == [nil])
+    #expect(recorder.shortcut == nil)
+}
+
+@MainActor
+@Test func aKeyWithoutAModifierIsRefusedAndRecordingGoesOn() throws {
+    let changes = RecordingChanges()
+    defer { changes.stop() }
+    let (window, recorder) = makeWindowWithRecorder()
+    defer { window.close() }
+    var captured = 0
+    recorder.onCapture = { _ in captured += 1 }
+
+    recorder.performClick(nil)
+    recorder.keyDown(with: try key(kVK_ANSI_K, in: window))
+    #expect(captured == 0)
+    #expect(changes.values == [true])          // still recording
+
+    recorder.keyDown(with: try key(kVK_ANSI_K, [.shift, .command], in: window))
+    #expect(captured == 1)
+    #expect(recorder.shortcut == Shortcut(keyCode: UInt16(kVK_ANSI_K), modifiers: [.shift, .command]))
+    #expect(changes.values == [true, false])
+}
+
+@Test func recorderKeepsOnlyTheFourShortcutModifiers() {
+    let mods = ShortcutRecorderField.RecorderButton.modifierFlags(
+        from: [.command, .option, .control, .shift, .capsLock, .function, .numericPad])
+    #expect(mods == [.command, .option, .control, .shift])
+    #expect(ShortcutRecorderField.RecorderButton.modifierFlags(from: [.capsLock, .function]).isEmpty)
 }
