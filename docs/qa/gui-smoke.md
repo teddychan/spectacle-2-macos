@@ -29,14 +29,15 @@ real windows and the macOS permission system.
    `Not granted`.
 
 3. **Grant.** Use Open System Settings on that pane, turn Spectacle 2 on, come back and click
-   Refresh.
+   Refresh. Then bring TextEdit to the front and click the icon.
    *Expected:* the pane says `Granted` without relaunching the app. The menu no longer shows
-   `Enable Accessibility Access…`, and the window actions are enabled.
+   `Enable Accessibility Access…`, and the window actions are enabled, except Next and
+   Previous Display when there is only one display.
 
-4. **Menu bar menu.** Click the icon again.
-   *Expected:* the window actions in groups (halves, corners, thirds, two thirds,
-   center and size, displays, undo and redo), each with an icon and its shortcut, then
-   `About Spectacle 2`, `Check for Updates…`, `Settings…`, `Quit Spectacle 2`.
+4. **Menu bar menu.** Look over the open menu.
+   *Expected:* every item draws its icon, the shortcuts read correctly (the six fixed thirds
+   and two thirds have none), and the menu ends with `About Spectacle 2`,
+   `Check for Updates…`, `Settings…`, `Quit Spectacle 2`.
 
 5. **Shortcuts move a real window.** With TextEdit in front, press ⌥⌘← three times, then ⌥⌘C,
    then ⌥⌘F.
@@ -63,16 +64,18 @@ real windows and the macOS permission system.
    shows this release's version and notes. About shows the version you installed and
    credits the original Spectacle.
 
-10. **Record a shortcut.** In Shortcuts, click Center's shortcut (⌥⌘C) and press ⌃⌥⇧⌘K.
-    Close Settings and press ⌃⌥⇧⌘K with TextEdit in front, then ⌥⌘C.
-    *Expected:* the button reads `Recording…` until you press the keys, then shows ⌃⌥⇧⌘K.
-    ⌃⌥⇧⌘K centres the window; ⌥⌘C does nothing. Reopen Shortcuts and click Restore
-    Defaults: Center shows ⌥⌘C again and ⌥⌘C works again.
+10. **Record a shortcut.** In Shortcuts, click Center's shortcut (⌥⌘C) and press ⌃⌥⇧⌘K. Close
+    Settings. Press ⌥⌘← so TextEdit is off centre, then ⌥⌘C, then ⌃⌥⇧⌘K. Then open
+    Shortcuts again, click Center's shortcut and press ⌥⌘C to put it back. Close Settings,
+    press ⌥⌘←, then ⌥⌘C.
+    *Expected:* the button reads `Recording… (Esc to cancel)` until you press the keys, then
+    shows ⌃⌥⇧⌘K. ⌥⌘C leaves the half-screen window where it is; ⌃⌥⇧⌘K centres it. After
+    you put ⌥⌘C back, the button shows ⌥⌘C and ⌥⌘C centres the window again.
 
-11. **A General switch.** In General, turn off `Snap windows dragged to screen edges`, repeat the
-    drag from step 8, then turn it back on.
-    *Expected:* with the switch off the window stays where you drop it. Quit and relaunch:
-    the switch keeps the value you left it at.
+11. **A General switch.** In General, turn off `Snap windows dragged to screen edges` and repeat
+    the drag from step 8. Quit Spectacle 2, open it again and open General.
+    *Expected:* with the switch off the window stays where you drop it, and after the
+    relaunch the switch is still off. Turn it back on before you go on.
 
 12. **Sparkle update check.** Choose `Check for Updates…` from the menu.
     *Expected:* Settings opens on the Updates pane and Sparkle reports that Spectacle 2 is up

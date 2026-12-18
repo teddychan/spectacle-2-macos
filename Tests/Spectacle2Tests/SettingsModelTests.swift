@@ -16,7 +16,7 @@ private final class LoginItemCalls: @unchecked Sendable {
 
 @MainActor
 private func withSuite(_ name: String, _ body: (String) throws -> Void) rethrows {
-    let suiteName = "com.dragonapp.spectacle-2.tests.settings.\(name)"
+    let suiteName = "com.dragonapp.spectacle-2.tests.settings.\(name).\(UUID().uuidString)"
     UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName)
     defer { UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName) }
     try body(suiteName)
@@ -117,7 +117,7 @@ private func model(_ suiteName: String, _ calls: LoginItemCalls = LoginItemCalls
 
 @MainActor
 @Test func launchReconcilesTheLoginItemWithTheSavedSetting() async {
-    let suiteName = "com.dragonapp.spectacle-2.tests.settings.reconcile"
+    let suiteName = "com.dragonapp.spectacle-2.tests.settings.reconcile.\(UUID().uuidString)"
     UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName)
     defer { UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName) }
     model(suiteName).launchAtLogin = true

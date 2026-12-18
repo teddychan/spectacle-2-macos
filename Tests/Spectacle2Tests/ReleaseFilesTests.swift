@@ -221,5 +221,6 @@ private func languages() throws -> [String] {
         used.formUnion(source.matches(of: call).map { String($0.1) })
     }
     #expect(!used.isEmpty)
+    used.formUnion(WindowActionGroup.all.map(\.titleKey))   // looked up as L(section.titleKey)
     #expect(used.subtracting(english.keys).isEmpty, "missing from en: \(used.subtracting(english.keys).sorted())")
 }

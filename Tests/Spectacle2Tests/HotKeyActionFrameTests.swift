@@ -177,10 +177,11 @@ func everyActionsHotKeyMovesTheWindowToItsTile(_ action: WindowAction) {
 }
 
 @MainActor
-@Test func aHotKeyWithNoFocusedWindowMovesNothing() {
+@Test func aHotKeyWithNoFocusedWindowMovesNothing() throws {
     final class NoWindow: WindowAccessing {
+        var lookups = 0
         var isTrusted: Bool { true }
-        func focusedWindow() -> AXUIElement? { nil }
+        func focusedWindow() -> AXUIElement? { lookups += 1; return nil }
         func windowUnderCursor(atCocoaPoint _: CGPoint) -> AXUIElement? { nil }
         func frame(of _: AXUIElement) -> CGRect? { nil }
         func setFrame(_: CGRect, of _: AXUIElement) { Issue.record("moved a window that isn't there") }
@@ -188,8 +189,14 @@ func everyActionsHotKeyMovesTheWindowToItsTile(_ action: WindowAction) {
         func destinationVisibleFrame(for _: CGRect, direction _: Int) -> CGRect { visibleFrame }
     }
     var fire: (@Sendable (WindowAction) -> Void)?
+    let windows = NoWindow()
     let controller = WindowActionController(makeHotKeys: { f in fire = f; return CapturedHotKeys(f) },
-                                            windows: NoWindow())
+                                            windows: windows)
     controller.start(with: DefaultShortcuts.map)
-    for action in WindowAction.allCases { fire?(action) }
+    let press = try #require(fire)
+    withExtendedLifetime(controller) {
+        for action in WindowAction.allCases { press(action) }
+    }
+    // Every press reached the controller and looked for a window to move.
+    #expect(windows.lookups == WindowAction.allCases.count)
 }
