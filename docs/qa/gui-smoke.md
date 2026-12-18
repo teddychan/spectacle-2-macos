@@ -12,9 +12,11 @@ real windows and the macOS permission system.
 ## Before you start
 
 - Install the build under test (the release zip or `brew upgrade --cask spectacle-2`).
+- The steps use the default shortcuts. If you changed any (an upgrade keeps them), run the list
+  in a test user account, or note your bindings and put them back afterwards.
 - Quit any other window manager (Magnet, Rectangle) so it can't answer the shortcuts.
 - Open a plain window to move: a TextEdit document works. Keep it small and away from the edges.
-- One display is enough. Step 7 needs a second display; skip it if you have one.
+- One display is enough. Step 7 needs a second display; skip it if you have only one.
 
 ## Steps
 
