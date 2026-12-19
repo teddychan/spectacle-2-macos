@@ -3,13 +3,13 @@
     <channel>
         <title>Spectacle 2</title>
         <item>
-            <title>2.9.3</title>
-            <pubDate>Sun, 13 Dec 2026 13:23:13 +0000</pubDate>
-            <sparkle:version>845</sparkle:version>
-            <sparkle:shortVersionString>2.9.3</sparkle:shortVersionString>
+            <title>2.9.4</title>
+            <pubDate>Sat, 19 Dec 2026 05:53:22 +0000</pubDate>
+            <sparkle:version>851</sparkle:version>
+            <sparkle:shortVersionString>2.9.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/teddychan/spectacle-2-macos/releases/download/v2.9.3/Spectacle2-v2.9.3.zip" length="2579751" type="application/octet-stream" sparkle:edSignature="otTEt5sQaYz+16IG7JX+R7CQF5uM8yXwP8uE0p0Y1i1GC9KQY58ynRr8BJPvVcc8DdklBvXA9J4jMtUffW/qAA=="/>
+            <enclosure url="https://github.com/teddychan/spectacle-2-macos/releases/download/v2.9.4/Spectacle2-v2.9.4.zip" length="2587001" type="application/octet-stream" sparkle:edSignature="bIFHr8JleZtXMLZaaXXcT+BCp0t9gvXMmAwHhdUc6UsfKVhLMcFy23bAZW4wChSN/5xpxgaOjU1qBLnUody2Cw=="/>
         </item>
     </channel>
 </rss>
