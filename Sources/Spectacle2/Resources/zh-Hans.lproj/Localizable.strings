@@ -6,8 +6,8 @@
 "app.general.showInMenuBar" = "在菜单栏中显示";
 "app.general.showInMenuBarHint" = "隐藏菜单栏图标。如果启动时已隐藏，将自动打开设置以便重新开启。";
 "app.general.languageSection" = "语言";
-"app.whatsNew.summary" = "基于 DragonKit 4.6.0 的维护版本。";
-"app.whatsNew.changed1" = "现在关闭“登录时启动”时，也会取消仍在“系统设置”中等待批准的请求，之后再批准也不会在登录时启动 Spectacle 2。";
+"app.whatsNew.summary" = "维护版本。窗口管理功能与之前相同。";
+"app.whatsNew.changed1" = "自 2.9.3 以来，你使用的功能没有变化。此版本为 Spectacle 2 添加了自动化测试。";
 "app.uninstall.item.app" = "App 及其登录项";
 "app.uninstall.item.settings" = "所有设置";
 "app.uninstall.item.state" = "已保存的应用程序状态";

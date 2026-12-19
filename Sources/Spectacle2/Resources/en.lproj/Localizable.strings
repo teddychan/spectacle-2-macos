@@ -6,8 +6,8 @@
 "app.general.showInMenuBar" = "Show in menu bar";
 "app.general.showInMenuBarHint" = "Hide the menu-bar icon. If it's hidden at launch, Settings opens automatically so you can turn it back on.";
 "app.general.languageSection" = "Language";
-"app.whatsNew.summary" = "A maintenance release built on DragonKit 4.6.0.";
-"app.whatsNew.changed1" = "Turning off “Launch at login” now also cancels a request still waiting for approval in System Settings, so approving it later no longer starts Spectacle 2 at login.";
+"app.whatsNew.summary" = "A maintenance release. Window management works as before.";
+"app.whatsNew.changed1" = "Nothing you use has changed since 2.9.3. This version adds automated tests for Spectacle 2.";
 "app.uninstall.item.app" = "The app and its login item";
 "app.uninstall.item.settings" = "All settings";
 "app.uninstall.item.state" = "Saved application state";

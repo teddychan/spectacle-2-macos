@@ -6,8 +6,8 @@
 "app.general.showInMenuBar" = "メニューバーに表示";
 "app.general.showInMenuBarHint" = "メニューバーのアイコンを非表示にします。起動時に非表示の場合は、再度オンにできるよう設定が自動的に開きます。";
 "app.general.languageSection" = "言語";
-"app.whatsNew.summary" = "DragonKit 4.6.0 を使ったメンテナンスリリースです。";
-"app.whatsNew.changed1" = "「ログイン時に起動」をオフにすると、システム設定で承認待ちになっている要求も取り消されるようになりました。あとで承認しても、Spectacle 2 がログイン時に起動することはありません。";
+"app.whatsNew.summary" = "メンテナンスリリースです。ウインドウ操作はこれまでどおり動作します。";
+"app.whatsNew.changed1" = "2.9.3 から使い方に変わりはありません。このバージョンでは、Spectacle 2 の自動テストを追加しました。";
 "app.uninstall.item.app" = "アプリとログイン項目";
 "app.uninstall.item.settings" = "すべての設定";
 "app.uninstall.item.state" = "保存されたアプリケーションの状態";

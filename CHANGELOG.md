@@ -3,6 +3,18 @@
 All notable changes to Spectacle 2 are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [2.9.4] - 2026-12-19
+
+A maintenance release. Spectacle 2 works the same as 2.9.3. The changes are for people who
+build the app themselves.
+
+### Internal
+- `swift test` now covers the checks that don't need a screen: the frame each shortcut gives a
+  window, shortcut recording, settings, and the Info.plist, appcast, changelog, What's New and
+  translations. Tests no longer register the test runner as a login item.
+- `docs/qa/gui-smoke.md` lists the checks that still need a real screen, to run by hand on the
+  release build.
+
 ## [2.9.3] - 2026-12-13
 
 Updated to DragonKit 4.6.0. Turning off "Launch at login" now also cancels a request still
