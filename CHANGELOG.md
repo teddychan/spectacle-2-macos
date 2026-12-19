@@ -11,7 +11,8 @@ build the app themselves.
 ### Internal
 - `swift test` now covers the checks that don't need a screen: the frame each shortcut gives a
   window, shortcut recording, settings, and the Info.plist, appcast, changelog, What's New and
-  translations. Tests no longer register the test runner as a login item.
+  translations. The new settings tests use a stub, so they never register the test runner as a
+  login item.
 - `docs/qa/gui-smoke.md` lists the checks that still need a real screen, to run by hand on the
   release build.
 
